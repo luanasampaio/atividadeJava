@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Cadastro de Produtos</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <h1>Cadastro de Produtos</h1>
+
+  <!-- Criar produto -->
+  <h2>Criar</h2>
+  <input type="text" id="nome" placeholder="Nome">
+  <input type="number" id="valor" placeholder="Valor">
+  <button onclick="criar()">Salvar</button>
+
+  <hr>
+
+  <!-- Buscar produto -->
+  <h2>Buscar</h2>
+  <input type="number" id="buscarId" placeholder="Id">
+  <button onclick="buscar()">Buscar</button>
+  <pre id="resultadoBuscar"></pre>
+
+  <hr>
+
+  <!-- Deletar produto -->
+  <h2>Deletar</h2>
+  <input type="number" id="deletarId" placeholder="Id">
+  <button onclick="deletar()">Deletar</button>
+
+  <hr>
+
+  <!-- Atualizar produto -->
+  <h2>Atualizar</h2>
+  <input type="number" id="id" placeholder="ID">
+  <input type="text" id="novoNome" placeholder="Novo Nome">
+  <input type="number" id="novoValor" placeholder="Novo Valor">
+  <button onclick="atualizar()">Atualizar</button>
+
+  <script>
+    const api = "http://localhost:8080/usuario";
+
+    async function criar() {
+      const resp = await fetch(api, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          nome: document.getElementById("nome").value,
+          valor: document.getElementById("valor").value
+        })
+      });
+      alert(resp.ok ? "Produto criado!" : "Erro ao criar!");
+    }
+
+    async function buscar() {
+      const id = document.getElementById("buscarId").value;
+      const resp = await fetch(`${api}?id=${encodeURIComponent(id)}`); // Corrigido para usar template literal
+      if (resp.ok) {
+        const data = await resp.json();
+        document.getElementById("resultadoBuscar").innerText = JSON.stringify(data, null, 2);
+      } else {
+        document.getElementById("resultadoBuscar").innerText = "Produto não encontrado!";
+      }
+    }
+
+    async function deletar() {
+      const id = document.getElementById("deletarId").value;
+      const resp = await fetch(`${api}?id=${encodeURIComponent(id)}`, { method: "DELETE" });
+      alert(resp.ok ? "Produto deletado!" : "Erro ao deletar!");
+    }
+
+    async function atualizar() {
+      const id = document.getElementById("id").value;
+      const resp = await fetch(`${api}?id=${id}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          nome: document.getElementById("novoNome").value,
+          valor: document.getElementById("novoValor").value
+        })
+      });
+      alert(resp.ok ? "Produto atualizado!" : "Erro ao atualizar!");
+    }
+  </script>
+</body>
+
+</html>

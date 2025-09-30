@@ -9,30 +9,31 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping("/usuario")
 @RequiredArgsConstructor
+@CrossOrigin(origins = "*")
 public class UsuarioController {
     private final UsuarioService usuarioService;
 
     @PostMapping
-    public ResponseEntity<Void> salvarUsuario(@RequestBody Usuario usuario){
-        usuarioService.salvarUsuario(usuario);
+    public ResponseEntity<Void> salvarProduto(@RequestBody Usuario produto){
+        usuarioService.salvarProduto(produto);
         return ResponseEntity.ok().build();
     }
 
     @GetMapping
-    public ResponseEntity<Usuario> buscarUsuarioPorEmail(@RequestParam String email){
-        return ResponseEntity.ok(usuarioService.buscarUsuarioPorEmail(email));
+    public ResponseEntity<Usuario> buscarProdutoPorId(@RequestParam Integer id){
+        return ResponseEntity.ok(usuarioService.buscarProdutoPorId(id));
     }
 
     @DeleteMapping
-    public ResponseEntity<Void> deletarUsuarioPorEmail(@RequestParam String email){
-        usuarioService.deletarUsuarioPorEmail(email);
+    public ResponseEntity<Void> deletarProdutoPorId(@RequestParam Integer id){
+        usuarioService.deletarProdutoPorId(id);
         return ResponseEntity.ok().build();
     }
 
     @PutMapping
-    public ResponseEntity<Void> atualizarUsuarioPorId(@RequestParam Integer id,
-                                                      @RequestBody Usuario usuario){
-        usuarioService.atualizarUsuarioPorEmail(id, usuario);
+    public ResponseEntity<Void> atualizarProdutoPorId(@RequestParam Integer id,
+                                                      @RequestBody Usuario produto){
+        usuarioService.atualizarProdutoPorId(id, produto);
         return ResponseEntity.ok().build();
     }
 }
